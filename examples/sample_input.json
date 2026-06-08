@@ -1,0 +1,22 @@
+{
+  "call_id": "call_001",
+  "text_result": {
+    "risk": 0.82,
+    "confidence": 0.9,
+    "keywords": ["公安", "转账", "安全账户"],
+    "embedding": []
+  },
+  "audio_result": {
+    "risk": 0.65,
+    "confidence": 0.75,
+    "speech_rate": 1.4,
+    "pitch_variance": 0.72,
+    "pause_ratio": 0.12
+  },
+  "metadata_result": {
+    "unknown_number": true,
+    "country_mismatch": true,
+    "night_call": false,
+    "call_duration": 38
+  }
+}
