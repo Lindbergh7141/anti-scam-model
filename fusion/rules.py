@@ -1,19 +1,23 @@
 from .schema import FusionInput, clamp_score
 
 HIGH_RISK_KEYWORDS = {
-    "公安",
-    "警察",
-    "法院",
-    "检察院",
-    "涉嫌洗钱",
-    "安全账户",
-    "转账",
-    "验证码",
-    "屏幕共享",
-    "贷款保证金",
-    "刷流水",
-    "银行卡冻结",
-    "不要告诉家人",
+    "Polizei",
+    "Bundespolizei",
+    "Europol",
+    "Staatsanwaltschaft",
+    "Geldwäsche",
+    "Haftbefehl",
+    "Konto gesperrt",
+    "Sicherheitskonto",
+    "überweisen",
+    "Überweisung",
+    "TAN",
+    "PIN",
+    "Passwort",
+    "Bildschirm teilen",
+    "AnyDesk",
+    "TeamViewer",
+    "niemandem erzählen",
 }
 
 
@@ -41,7 +45,7 @@ def apply_high_risk_rules(score: float, fusion_input: FusionInput) -> float:
     if text.risk >= 0.80 and matched_keywords:
         adjusted = max(adjusted, 0.85)
 
-    if text.risk >= 0.70 and "验证码" in matched_keywords:
+    if text.risk >= 0.70 and "TAN" in matched_keywords:
         adjusted = max(adjusted, 0.80)
 
     if metadata.unknown_number and metadata.country_mismatch and text.risk >= 0.60:
@@ -61,10 +65,10 @@ def collect_evidence(fusion_input: FusionInput, metadata_risk: float) -> list[st
     matched_keywords = matched_high_risk_keywords(text.keywords)
 
     if matched_keywords:
-        evidence.append("文本命中高危词: " + ", ".join(matched_keywords))
+        evidence.append("Textrisiko-Begriffe erkannt: " + ", ".join(matched_keywords))
 
     if text.risk >= 0.70:
-        evidence.append(f"文本模型风险较高: {text.risk:.2f}")
+        evidence.append(f"Textmodell meldet hohes Risiko: {text.risk:.2f}")
 
     if audio.risk >= 0.65:
         evidence.append(f"音频模型风险较高: {audio.risk:.2f}")

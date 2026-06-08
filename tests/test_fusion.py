@@ -23,7 +23,7 @@ class FusionTest(unittest.TestCase):
                 "text_result": {
                     "risk": 0.82,
                     "confidence": 0.9,
-                    "keywords": ["公安", "转账", "安全账户"],
+                    "keywords": ["Polizei", "Geldwäsche", "Sicherheitskonto"],
                     "embedding": [],
                 },
                 "audio_result": {
@@ -45,7 +45,7 @@ class FusionTest(unittest.TestCase):
         self.assertGreaterEqual(result["final_risk"], 0.85)
         self.assertEqual(result["risk_level"], "critical")
         self.assertEqual(result["signals"], {"text": 0.82, "audio": 0.65, "metadata": 0.55})
-        self.assertIn("文本命中高危词: 公安, 转账, 安全账户", result["evidence"])
+        self.assertIn("Textrisiko-Begriffe erkannt: Polizei, Geldwäsche, Sicherheitskonto", result["evidence"])
 
     def test_low_risk_call_stays_low(self):
         result = fuse_risk(

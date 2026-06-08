@@ -14,6 +14,12 @@ Run the sample:
 python3 run_fusion.py examples/sample_input.json
 ```
 
+Run the text scam detector:
+
+```bash
+python3 run_text_detector.py examples/sample_transcript.txt
+```
+
 Run tests:
 
 ```bash
